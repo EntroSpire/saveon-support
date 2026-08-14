@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaveOn Support · 省心宝支持</title>
+  <meta name="description" content="Support for SaveOn (省心宝). Contact the developer, read FAQs, and get help with bookkeeping, local AI, permissions, and membership.">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffcf7;
+      --ink: #1c1916;
+      --muted: #5c564e;
+      --line: rgba(28, 25, 22, 0.12);
+      --accent: #c45c26;
+      --accent-soft: rgba(196, 92, 38, 0.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 36px; }
+    .brand { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 6px 0 0; font-size: 34px; line-height: 1.15; letter-spacing: -0.03em; }
+    .lang {
+      display: flex; gap: 6px; flex-shrink: 0;
+    }
+    .lang button {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .lang button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin: 0 0 16px;
+    }
+    .contact a.mail {
+      display: inline-block;
+      margin-top: 8px;
+      color: var(--accent);
+      font-weight: 650;
+      font-size: 20px;
+      text-decoration: none;
+    }
+    .contact a.mail:hover { text-decoration: underline; }
+    h2 { font-size: 20px; margin: 28px 0 10px; letter-spacing: -0.02em; }
+    h3 { font-size: 16px; margin: 0 0 6px; }
+    p, li { color: var(--ink); }
+    .muted { color: var(--muted); }
+    ul { margin: 0; padding-left: 1.15em; }
+    li { margin: 0.35em 0; }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    nav a { color: var(--muted); margin-right: 14px; text-decoration: none; font-size: 14px; }
+    nav a:hover { color: var(--ink); }
+    footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">EntroSpire</div>
+        <h1 id="title">SaveOn Support</h1>
+        <p class="muted" id="subtitle">Support for 省心宝 / SaveOn on iOS</p>
+      </div>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="btn-en" aria-pressed="true">English</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+    </header>
+
+    <nav>
+      <a href="#contact" data-en="Contact" data-zh="联系我们">Contact</a>
+      <a href="#faq" data-en="FAQ" data-zh="常见问题">FAQ</a>
+      <a href="#guide" data-en="How to use" data-zh="使用说明">How to use</a>
+      <a href="privacy.html" data-en="Privacy" data-zh="隐私政策">Privacy</a>
+    </nav>
+
+    <section class="card contact" id="contact" style="margin-top: 22px;">
+      <span class="pill" id="pill">Contact</span>
+      <h2 id="contact-title" style="margin-top: 10px;">Ask a question or request support</h2>
+      <p id="contact-body">Email the developer. Please include your iOS version, SaveOn version (Settings → About), and a short description of the issue.</p>
+      <a class="mail" href="mailto:tzattack@gmail.com?subject=SaveOn%20Support">tzattack@gmail.com</a>
+      <p class="muted" id="contact-sla">We typically reply within 1–2 business days.</p>
+    </section>
+
+    <h2 id="faq-title">FAQ</h2>
+    <div class="card" id="faq">
+      <h3 id="q1">What is SaveOn?</h3>
+      <p id="a1">SaveOn (Chinese name: 省心宝) is an iOS bookkeeping app. It helps you record income and expenses, manage accounts, categories, and budgets, recognize receipts, and use an optional on-device AI assistant.</p>
+
+      <h3 id="q2">The App Store name and the name on my iPhone look different.</h3>
+      <p id="a2">That is expected. On a Simplified Chinese system the installed name is <strong>省心宝</strong>. On a Traditional Chinese system it is <strong>省心寶</strong>. On an English system it is <strong>SaveOn</strong>. All of these refer to the same app.</p>
+
+      <h3 id="q3">Do I need to buy a membership to use the app?</h3>
+      <p id="a3">No. Core bookkeeping, your first bank account, categories, budgets, and basic transaction lists work without a purchase. Optional membership (Plus / Pro / Pro Max / Ultra) is sold through Apple In-App Purchase and adds local AI, extra accounts, iCloud private sync, CSV tools, and personalization. To restore a previous purchase, open Settings → membership and tap Restore Purchases. To manage or cancel a subscription, use Settings → Apple Account → Subscriptions.</p>
+
+      <h3 id="q4">Why does the app ask for Photos, Microphone, Speech Recognition, or Face ID?</h3>
+      <p id="a4">Photos is for receipt images and an optional avatar. Microphone and Speech Recognition are for hold-to-talk bookkeeping. Face ID is only used if you turn on the in-app lock. You can decline any of these; basic manual bookkeeping still works.</p>
+
+      <h3 id="q5">Does the AI send my ledger to a cloud chatbot?</h3>
+      <p id="a5">No. After you download the optional on-device model, chat and receipt understanding run on your device. Downloading the model file uses Hugging Face, ModelScope, or a mirror. That download is a file transfer, not uploading your transactions for inference.</p>
+
+      <h3 id="q6">The screenshot Shortcut does nothing.</h3>
+      <p id="a6">Open SaveOn → Intelligence and confirm the on-device model is downloaded. Then add the in-app Shortcut action “Recognize screenshot and log it”. The first run may ask for notification permission so you can see the result without opening the app.</p>
+    </div>
+
+    <h2 id="guide-title">How to use</h2>
+    <div class="card" id="guide">
+      <ul id="guide-list">
+        <li><strong>Add a transaction</strong> — use Quick Add on the home screen, or type / speak in the assistant after the local model is ready.</li>
+        <li><strong>Receipts</strong> — pick a photo from your library. Recognition stays on-device when the local model is installed.</li>
+        <li><strong>Budgets and bills</strong> — set categories and budgets in the matching tabs. Home can surface overspend risk.</li>
+        <li><strong>iCloud</strong> — optional. If enabled in Settings, ledger data uses your Apple ID private CloudKit database.</li>
+        <li><strong>Backup</strong> — export or import CSV from Settings. Choose where the file is saved; the app does not upload it automatically.</li>
+        <li><strong>Restore purchases</strong> — Settings → membership → Restore Purchases. Purchases are processed by Apple, not by EntroSpire.</li>
+      </ul>
+    </div>
+
+    <footer>
+      <p id="footer">© 2026 EntroSpire · SaveOn / 省心宝 · <a href="privacy.html">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const copy = {
+      en: {
+        title: "SaveOn Support",
+        subtitle: "Support for 省心宝 / SaveOn on iOS",
+        pill: "Contact",
+        contactTitle: "Ask a question or request support",
+        contactBody: "Email the developer. Please include your iOS version, SaveOn version (Settings → About), and a short description of the issue.",
+        sla: "We typically reply within 1–2 business days.",
+        faqTitle: "FAQ",
+        q1: "What is SaveOn?",
+        a1: "SaveOn (Chinese name: 省心宝) is an iOS bookkeeping app. It helps you record income and expenses, manage accounts, categories, and budgets, recognize receipts, and use an optional on-device AI assistant.",
+        q2: "The App Store name and the name on my iPhone look different.",
+        a2: "That is expected. On a Simplified Chinese system the installed name is 省心宝. On a Traditional Chinese system it is 省心寶. On an English system it is SaveOn. All of these refer to the same app.",
+        q3: "Do I need to buy a membership to use the app?",
+        a3: "No. Core bookkeeping, your first bank account, categories, budgets, and basic transaction lists work without a purchase. Optional membership (Plus / Pro / Pro Max / Ultra) is sold through Apple In-App Purchase and adds local AI, extra accounts, iCloud private sync, CSV tools, and personalization. To restore a previous purchase, open Settings → membership and tap Restore Purchases. To manage or cancel a subscription, use Settings → Apple Account → Subscriptions.",
+        q4: "Why does the app ask for Photos, Microphone, Speech Recognition, or Face ID?",
+        a4: "Photos is for receipt images and an optional avatar. Microphone and Speech Recognition are for hold-to-talk bookkeeping. Face ID is only used if you turn on the in-app lock. You can decline any of these; basic manual bookkeeping still works.",
+        q5: "Does the AI send my ledger to a cloud chatbot?",
+        a5: "No. After you download the optional on-device model, chat and receipt understanding run on your device. Downloading the model file uses Hugging Face, ModelScope, or a mirror. That download is a file transfer, not uploading your transactions for inference.",
+        q6: "The screenshot Shortcut does nothing.",
+        a6: "Open SaveOn → Intelligence and confirm the on-device model is downloaded. Then add the in-app Shortcut action “Recognize screenshot and log it”. The first run may ask for notification permission so you can see the result without opening the app.",
+        guideTitle: "How to use",
+        guide: `<li><strong>Add a transaction</strong> — use Quick Add on the home screen, or type / speak in the assistant after the local model is ready.</li>
+        <li><strong>Receipts</strong> — pick a photo from your library. Recognition stays on-device when the local model is installed.</li>
+        <li><strong>Budgets and bills</strong> — set categories and budgets in the matching tabs. Home can surface overspend risk.</li>
+        <li><strong>iCloud</strong> — optional. If enabled in Settings, ledger data uses your Apple ID private CloudKit database.</li>
+        <li><strong>Backup</strong> — export or import CSV from Settings. Choose where the file is saved; the app does not upload it automatically.</li>
+        <li><strong>Restore purchases</strong> — Settings → membership → Restore Purchases. Purchases are processed by Apple, not by EntroSpire.</li>`,
+        footer: '© 2026 EntroSpire · SaveOn / 省心宝 · <a href="privacy.html">Privacy Policy</a>',
+        nav: ["Contact", "FAQ", "How to use", "Privacy"]
+      },
+      zh: {
+        title: "省心宝支持",
+        subtitle: "iOS 应用 省心宝 / SaveOn 的技术支持",
+        pill: "联系我们",
+        contactTitle: "提问或请求支持",
+        contactBody: "请发邮件给开发者，并附上 iOS 版本、省心宝版本（设置 → 关于）以及问题简述。",
+        sla: "通常在 1–2 个工作日内回复。",
+        faqTitle: "常见问题",
+        q1: "省心宝是什么？",
+        a1: "省心宝（英文名 SaveOn）是一款 iOS 记账应用：记录收支、管理账户、分类和预算，识别收据，并可选用本机 AI 助手。",
+        q2: "商店名称和安装后的名称好像不一样？",
+        a2: "这是正常的。简体中文系统安装名是「省心宝」，繁体中文是「省心寶」，英文系统是「SaveOn」，是同一款应用。",
+        q3: "必须开通会员才能用吗？",
+        a3: "不必。核心记账、第一张银行卡、分类、预算和基础明细可免费使用。会员（Plus / Pro / Pro Max / Ultra）通过 Apple 内购开通，用于本机 AI、多账户、iCloud 私有同步、CSV 工具和个性化。若曾购买，请到设置 → 会员页点「恢复购买」。管理或取消订阅：设置 → Apple 账户 → 订阅。",
+        q4: "为什么要相册、麦克风、语音识别或 Face ID？",
+        a4: "相册用于收据图片和可选头像。麦克风与语音识别用于按住说话记账。Face ID 仅在你开启应用锁时使用。你可以拒绝其中任何权限，基础手动记账仍然可用。",
+        q5: "AI 会把账本发到云端聊天服务吗？",
+        a5: "不会。下载可选的本机模型后，对话和收据理解在设备上运行。下载模型文件会访问 Hugging Face、ModelScope 或镜像，这是文件传输，不会把交易内容上传去做推理。",
+        q6: "截图快捷指令没有反应？",
+        a6: "打开省心宝 → 智能，确认本机模型已下载。然后添加应用动作「识别截图并记账」。首次运行可能会请求通知权限，以便在不打开 App 时看到结果。",
+        guideTitle: "使用说明",
+        guide: `<li><strong>记一笔</strong> — 在首页用快速记账，或在本机模型就绪后用助手输入 / 语音。</li>
+        <li><strong>收据</strong> — 从相册选择图片。安装本机模型后，识别在设备上完成。</li>
+        <li><strong>预算与账单</strong> — 在对应分页设置分类和预算。首页可以提示超支风险。</li>
+        <li><strong>iCloud</strong> — 可选。若在设置中开启，账本会写入你 Apple ID 的 CloudKit 私有数据库。</li>
+        <li><strong>备份</strong> — 在设置中导出或导入 CSV。文件保存位置由你选择，应用不会自动上传。</li>
+        <li><strong>恢复购买</strong> — 设置 → 会员页 → 恢复购买。内购由 Apple 处理，不是 EntroSpire。</li>`,
+        footer: '© 2026 EntroSpire · 省心宝 / SaveOn · <a href="privacy.html">隐私政策</a>',
+        nav: ["联系我们", "常见问题", "使用说明", "隐私政策"]
+      }
+    };
+
+    const ids = {
+      title: "title",
+      subtitle: "subtitle",
+      pill: "pill",
+      contactTitle: "contact-title",
+      contactBody: "contact-body",
+      sla: "contact-sla",
+      faqTitle: "faq-title",
+      q1: "q1", a1: "a1",
+      q2: "q2", a2: "a2",
+      q3: "q3", a3: "a3",
+      q4: "q4", a4: "a4",
+      q5: "q5", a5: "a5",
+      q6: "q6", a6: "a6",
+      guideTitle: "guide-title",
+      footer: "footer"
+    };
+
+    function apply(lang) {
+      const t = copy[lang];
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+      document.getElementById("btn-en").setAttribute("aria-pressed", String(lang === "en"));
+      document.getElementById("btn-zh").setAttribute("aria-pressed", String(lang === "zh"));
+      Object.entries(ids).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = t[key];
+      });
+      document.getElementById("guide-list").innerHTML = t.guide;
+      document.querySelectorAll("nav a").forEach((a, i) => { a.textContent = t.nav[i]; });
+    }
+
+    document.getElementById("btn-en").addEventListener("click", () => apply("en"));
+    document.getElementById("btn-zh").addEventListener("click", () => apply("zh"));
+    if ((navigator.language || "").toLowerCase().startsWith("zh")) apply("zh");
+  </script>
+</body>
+</html>

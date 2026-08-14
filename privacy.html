@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaveOn Privacy Policy · 省心宝隐私政策</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #fffcf7;
+      --ink: #1c1916;
+      --muted: #5c564e;
+      --line: rgba(28, 25, 22, 0.12);
+      --accent: #c45c26;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 80px; }
+    .brand { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h1 { margin: 6px 0 8px; font-size: 34px; line-height: 1.15; letter-spacing: -0.03em; }
+    h2 { font-size: 20px; margin: 28px 0 8px; }
+    p, li { color: var(--ink); }
+    .muted { color: var(--muted); }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin-top: 18px;
+    }
+    a { color: var(--accent); }
+    .lang { display: flex; gap: 6px; float: right; }
+    .lang button {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .lang button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    header { overflow: hidden; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="lang">
+        <button type="button" id="btn-en" aria-pressed="true">English</button>
+        <button type="button" id="btn-zh" aria-pressed="false">中文</button>
+      </div>
+      <div class="brand">EntroSpire</div>
+      <h1 id="title">Privacy Policy</h1>
+      <p class="muted" id="updated">Last updated: August 14, 2026</p>
+      <p><a href="support.html" id="back">← Support</a></p>
+    </header>
+
+    <div class="card" id="body"></div>
+  </div>
+  <script>
+    const en = `
+      <p>This policy describes how <strong>SaveOn</strong> (Chinese name: 省心宝), published by EntroSpire, handles information on iOS.</p>
+      <h2>Summary</h2>
+      <p>SaveOn is designed to keep your ledger on your device. We do not create a SaveOn user account, we do not run our own backend for storing your transactions, and we do not include advertising or third-party analytics SDKs.</p>
+      <h2>Data kept on your iPhone or iPad</h2>
+      <ul>
+        <li><strong>Ledger</strong> — transactions, accounts, categories, tags, budgets, and related settings are stored with SwiftData and UserDefaults in the app container.</li>
+        <li><strong>Receipts and avatar</strong> — photos you choose can be attached to records or used as an avatar. They stay in the app unless you export or share them.</li>
+        <li><strong>Voice input</strong> — hold-to-talk recordings are used to produce bookkeeping text. We do not operate a separate voice-storage service.</li>
+        <li><strong>On-device AI</strong> — if you download the optional local model, conversations, receipt understanding, and pending AI actions stay on the device. You can clear conversations in Settings.</li>
+        <li><strong>Learning preferences</strong> — category and account corrections from Quick Add are stored locally so later suggestions can match your habits.</li>
+      </ul>
+      <h2>Network</h2>
+      <ul>
+        <li><strong>Apple StoreKit</strong> — membership (weekly, monthly, yearly, or lifetime) and Restore Purchases are processed by Apple. We do not receive your payment card details.</li>
+        <li><strong>iCloud / CloudKit</strong> — only if you enable sync in Settings. Ledger data then uses the private CloudKit database tied to your Apple ID.</li>
+        <li><strong>Apple Speech Recognition</strong> — used when you grant Speech Recognition. Depending on language, region, and device, recognition may run on-device or through Apple.</li>
+        <li><strong>Local model download</strong> — optional. The model file may be fetched from Hugging Face, ModelScope, or a mirror. Those hosts may see IP address and standard request metadata. Downloaded inference does not upload your ledger to those hosts.</li>
+        <li><strong>Game Center</strong> — optional. If you sign in, badge progress can sync as Game Center achievements through Apple.</li>
+        <li><strong>App recommendations</strong> — Settings may fetch public App Store artwork via Apple’s lookup API.</li>
+      </ul>
+      <h2>Permissions</h2>
+      <p>Photos (optional) is for receipts and avatar. Microphone and Speech Recognition (optional) are for hold-to-talk bookkeeping. Face ID (optional) unlocks the app if you enable the in-app lock. Notifications (optional) are for Shortcut results, model-download status, or reminders you turn on. You can revoke these in iOS Settings. Camera is not used; images come from the photo library picker.</p>
+      <h2>Shortcuts, widgets, and Live Activities</h2>
+      <p>The “Recognize screenshot and log it” App Intent can process an image you provide in Shortcuts. Live Activities may show model-download or receipt-accounting progress on the Lock Screen. An App Group is used so the widget extension can share download/progress state with the app. These stay on-device except for any Apple services you already enabled (such as notifications).</p>
+      <h2>Children</h2>
+      <p>The app is a personal finance tool for a general audience. It is not directed at children and does not knowingly collect personal information from children.</p>
+      <h2>Your choices</h2>
+      <p>You can edit or delete transactions, export CSV to a location you choose, clear AI conversations and learning preferences, turn off iCloud sync in Settings, or uninstall the app to remove local data. If iCloud sync was enabled, copies may remain in your iCloud account under Apple’s retention rules.</p>
+      <h2>Contact</h2>
+      <p>Questions about privacy: <a href="mailto:tzattack@gmail.com">tzattack@gmail.com</a>. We typically reply within 1–2 business days.</p>
+    `;
+    const zh = `
+      <p>本政策说明 EntroSpire 出品的 <strong>省心宝</strong>（英文名 SaveOn）在 iOS 上如何处理信息。</p>
+      <h2>摘要</h2>
+      <p>省心宝以本机账本为主。我们不提供省心宝账号，也不自建服务器保存你的交易；不包含广告 SDK 或第三方统计分析 SDK。</p>
+      <h2>保存在本机的数据</h2>
+      <ul>
+        <li><strong>账本</strong> — 交易、账户、分类、标签、预算和相关设置通过 SwiftData 与 UserDefaults 保存在应用容器中。</li>
+        <li><strong>收据与头像</strong> — 你选择的照片可附在记录上或用作头像，除非你主动导出或分享，否则留在应用内。</li>
+        <li><strong>语音输入</strong> — 按住说话的录音用于生成记账文本。我们不另行运营语音存储服务。</li>
+        <li><strong>本机 AI</strong> — 若你下载可选的本机模型，对话、收据理解和待确认的 AI 动作留在设备上。可在设置中清空对话。</li>
+        <li><strong>学习偏好</strong> — Quick Add 中的分类和账户修正只保存在本机，用于后续建议。</li>
+      </ul>
+      <h2>网络</h2>
+      <ul>
+        <li><strong>Apple StoreKit</strong> — 会员（按周、按月、按年或买断）与恢复购买由 Apple 处理。我们不会收到你的支付卡信息。</li>
+        <li><strong>iCloud / CloudKit</strong> — 仅在你于设置中开启同步时使用。账本会写入与你 Apple ID 关联的 CloudKit 私有数据库。</li>
+        <li><strong>Apple 语音识别</strong> — 在你授权语音识别后使用。按语言、地区和设备状态，可能在本机完成，也可能由 Apple 处理。</li>
+        <li><strong>本机模型下载</strong> — 可选。模型文件可能从 Hugging Face、ModelScope 或镜像下载。这些主机可能看到 IP 地址和常规请求元数据。下载后的推理不会把账本上传给这些主机。</li>
+        <li><strong>Game Center</strong> — 可选。若你登录，徽章进度可通过 Apple 同步为 Game Center 成就。</li>
+        <li><strong>推荐 App</strong> — 设置页可能通过 Apple lookup API 获取公开的 App Store 图标。</li>
+      </ul>
+      <h2>权限</h2>
+      <p>相册（可选）用于收据和头像。麦克风与语音识别（可选）用于按住说话记账。Face ID（可选）仅在你开启应用锁时用于解锁。通知（可选）用于快捷指令结果、模型下载状态或你开启的提醒。可在 iOS 设置中关闭。应用不使用相机；图片来自相册选择器。</p>
+      <h2>快捷指令、小组件与实时活动</h2>
+      <p>「识别截图并记账」App Intent 会处理你在快捷指令中提供的图片。实时活动可能在锁定屏幕显示模型下载或收据记账进度。App Group 用于让小组件与主应用共享下载/进度状态。除你已开启的 Apple 服务（例如通知）外，这些处理留在本机。</p>
+      <h2>儿童</h2>
+      <p>本应用面向一般用户的个人记账，不以儿童为目标用户，也不会故意收集儿童的个人信息。</p>
+      <h2>你的选择</h2>
+      <p>你可以修改或删除交易、将 CSV 导出到自选位置、清空 AI 对话和学习偏好、在设置中关闭 iCloud 同步，或卸载应用以删除本机数据。若曾开启 iCloud 同步，副本可能仍保留在你的 iCloud 账户中，具体遵循 Apple 的保留规则。</p>
+      <h2>联系</h2>
+      <p>隐私相关问题请发邮件至 <a href="mailto:tzattack@gmail.com">tzattack@gmail.com</a>。通常在 1–2 个工作日内回复。</p>
+    `;
+
+    function apply(lang) {
+      document.documentElement.lang = lang === "zh" ? "zh-Hans" : "en";
+      document.getElementById("btn-en").setAttribute("aria-pressed", String(lang === "en"));
+      document.getElementById("btn-zh").setAttribute("aria-pressed", String(lang === "zh"));
+      document.getElementById("title").textContent = lang === "zh" ? "隐私政策" : "Privacy Policy";
+      document.getElementById("updated").textContent = lang === "zh" ? "最近更新：2026年8月14日" : "Last updated: August 14, 2026";
+      document.getElementById("back").textContent = lang === "zh" ? "← 支持" : "← Support";
+      document.getElementById("body").innerHTML = lang === "zh" ? zh : en;
+    }
+    document.getElementById("btn-en").addEventListener("click", () => apply("en"));
+    document.getElementById("btn-zh").addEventListener("click", () => apply("zh"));
+    if ((navigator.language || "").toLowerCase().startsWith("zh")) apply("zh");
+    else apply("en");
+  </script>
+</body>
+</html>
